@@ -43,37 +43,10 @@ export async function register(_: ActionState, form: FormData): Promise<ActionSt
   if (error?.code === 'user_already_exists' || error?.code === 'email_exists') {
     return { error: 'Este e-mail já tem uma conta. Entre ou use a opção de recuperar senha.' };
   }
-  if (error) return emailError(error, 'O Supabase não conseguiu enviar o código de confirmação. Tente novamente mais tarde.');
-
-  // If this email already has an unconfirmed account, ask Supabase to resend its signup OTP.
-  if (data.user?.identities?.length === 0) {
-    const { error: resendError } = await db.auth.resend({ type: 'signup', email: normalizedEmail });
-    if (resendError) return emailError(resendError, 'Não foi possível reenviar o código. Entre na conta ou tente recuperar a senha.');
-  }
-  if (!data.user) return { error: 'Não foi possível iniciar o cadastro. Tente novamente.' };
-  redirect(`/cadastro/confirmar?email=${encodeURIComponent(normalizedEmail)}`);
-}
-
-export async function confirmRegistration(_: ActionState, form: FormData): Promise<ActionState> {
-  const { email, code } = fields(form, 'email', 'code');
-  const validEmail = emailSchema.safeParse(email.trim());
-  if (!validEmail.success) return { error: 'E-mail inválido. Volte ao cadastro e tente novamente.' };
-  if (!/^\d{6}$/.test(code)) return { error: 'Informe o código de 6 dígitos enviado para seu e-mail.' };
-  const db = await createServerSupabase();
-  if (!db) return unavailable;
-  const { error } = await db.auth.verifyOtp({ email: validEmail.data.toLowerCase(), token: code, type: 'signup' });
-  if (error) return { error: 'Código inválido ou expirado. Confira o e-mail ou peça um novo código.' };
-  redirect('/app');
-}
-
-export async function resendRegistrationCode(_: ActionState, form: FormData): Promise<ActionState> {
-  const validEmail = emailSchema.safeParse(fields(form, 'email').email.trim());
-  if (!validEmail.success) return { error: 'E-mail inválido. Volte ao cadastro e tente novamente.' };
-  const db = await createServerSupabase();
-  if (!db) return unavailable;
-  const { error } = await db.auth.resend({ type: 'signup', email: validEmail.data.toLowerCase() });
-  if (error) return emailError(error, 'Não foi possível reenviar o código. Tente novamente mais tarde.');
-  return { message: 'Se houver um cadastro pendente para esse e-mail, um novo código foi enviado.' };
+  if (error) return emailError(error, 'Não foi possível criar a conta. Confira os dados e tente novamente.');
+  if (!data.user) return { error: 'Não foi possível criar a conta. Tente novamente.' };
+  if (!data.session) return { error: 'A confirmação de e-mail ainda está ativada nas configurações do Supabase. Desative “Confirm email” para permitir o cadastro direto.' };
+  redirect('/onboarding');
 }
 
 export async function recover(_: ActionState, form: FormData): Promise<ActionState> {

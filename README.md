@@ -24,7 +24,7 @@ Copie `.env.example` para `.env.local` e preencha usando os valores da stack loc
 npm run dev
 ```
 
-Abra [Meu Dinheiro local](http://localhost:3000). O cadastro usa a confirmação nativa do Supabase por código de 6 dígitos; os e-mails ficam no [Mailpit local](http://localhost:54324). A migration cria as categorias padrão e deixa os extratos vazios.
+Abra [Meu Dinheiro local](http://localhost:3000). O cadastro cria a conta sem confirmação por e-mail. O envio de link para recuperação de senha continua usando o Auth do Supabase e os e-mails ficam no [Mailpit local](http://localhost:54324). A migration cria as categorias padrão e deixa os extratos vazios.
 
 ## Regras implementadas
 
@@ -55,7 +55,7 @@ npm run test:e2e
 Para um banco existente em que o perfil usa `terms_version`, `opening_cents` e `opening_date`, use a migration `20261209192602_lipe_schema_compatibility.sql` e configure `SUPABASE_PROFILE_SCHEMA=legacy` no ambiente hospedado. A migration inicial serve para bancos vazios.
 
 1. Crie um projeto Supabase de homologação e revise as migrations em `supabase/migrations/`. Confira as migrations pendentes com `npx supabase db push --remote=<ref-da-homologacao> --dry-run` antes de aplicar. RLS e privilégios explícitos estão versionados na migration.
-2. Aplique as migrations pendentes no projeto de homologação. Configure no Supabase Auth a URL do app e o redirecionamento `/auth/callback?fluxo=recuperacao`. Mantenha **Confirm email** ativado e configure o template **Confirm sign up** para exibir `{{ .Token }}`. Defina o tamanho do OTP para 6 dígitos e configure SMTP no Supabase para enviar as mensagens do Auth.
+2. Aplique as migrations pendentes no projeto de homologação. Configure no Supabase Auth a URL do app e o redirecionamento `/auth/callback?fluxo=recuperacao`. Desative **Confirm email** para que o cadastro não envie código nem exija confirmação por e-mail. O e-mail de recuperação de senha continua habilitado.
 3. Importe o código como projeto Next.js na Vercel e configure as variáveis do exemplo, incluindo `SUPABASE_SECRET_KEY` apenas se a exclusão de conta estiver habilitada, nos ambientes de homologação. Teste cadastro, recuperação, exportação e exclusão com contas fictícias.
 4. Antes de disponibilizar publicamente, revise os termos e a política do piloto em português, incluindo responsável pelo tratamento, canal de contato, retenção e regras aplicáveis a adolescentes. Verifique a política de backups do plano, teste a restauração e valide o isolamento com duas contas.
 
