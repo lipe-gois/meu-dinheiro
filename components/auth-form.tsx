@@ -21,6 +21,7 @@ export function AuthForm({ mode, notice }: { mode: keyof typeof modes; notice?: 
         {mode !== 'recovery' && <PasswordField mode={mode === 'register' || mode === 'reset' ? mode : 'login'} />}
         {mode === 'reset' && <label className="field">Confirme a nova senha<input type="password" name="confirm" autoComplete="new-password" minLength={8} maxLength={72} required /></label>}
       </ActionForm>
+      {mode === 'register' && <p className="small privacy-assurance">Não pedimos dados de acesso ao seu banco. <Link href="/privacidade">Saiba mais na política de privacidade.</Link></p>}
       {mode === 'login' && <div className="stack small"><Link className="text-link" href="/recuperar-senha">Esqueci minha senha</Link><p>Primeira vez aqui? <Link className="text-link" href="/cadastro">Criar conta</Link></p></div>}
       {mode !== 'login' && <Link className="text-link small" href="/login">Voltar para entrar</Link>}
     </div>

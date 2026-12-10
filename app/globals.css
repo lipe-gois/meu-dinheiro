@@ -189,6 +189,7 @@ fieldset { min-width: 0; }
 fieldset legend { margin-bottom: .45rem; font-weight: 700; }
 .public-header, .public-footer { display: flex; min-height: 80px; justify-content: space-between; align-items: center; gap: var(--space-3); }
 .public-header nav, .public-footer nav { display: flex; align-items: center; gap: .65rem; }
+.public-footer nav { justify-content: flex-end; flex-wrap: wrap; }
 .public-actions { display: flex; align-items: center; gap: .65rem; }
 .theme-toggle {
   display: inline-flex;
@@ -239,6 +240,11 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
 .features article { display: grid; align-content: start; gap: .55rem; background: var(--surface); border: 1px solid var(--line); border-radius: 17px; padding: 1rem; }
 .feature-icon { display: grid; place-items: center; width: 42px; height: 42px; background: var(--accent-soft); border-radius: 11px; color: var(--accent); }
 .features p { font-size: .93rem; }
+.trust-block { display: grid; gap: .7rem; margin-bottom: 2.75rem; padding: clamp(1rem, 3vw, 1.4rem); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
+.trust-block h2 { font-size: clamp(1.05rem, 2.4vw, 1.3rem); }
+.trust-block ul { display: grid; gap: .3rem; margin: 0; padding-left: 1.2rem; color: var(--muted); }
+.privacy-assurance { margin-top: -.5rem; }
+.privacy-assurance a { color: var(--accent); text-decoration: underline; text-underline-offset: .16em; font-weight: 650; }
 .landing-cta { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; margin-bottom: 2.75rem; padding: clamp(1.1rem, 3vw, 1.65rem); border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); }
 .landing-cta > div { display: grid; gap: .35rem; }
 .landing-cta h2 { font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
@@ -429,6 +435,7 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
   .public-header, .public-footer { min-height: 65px; }
   .public-header { padding-top: env(safe-area-inset-top); }
   .public-footer { padding-bottom: env(safe-area-inset-bottom); }
+  .public-footer { align-items: flex-start; padding-block: 1rem; flex-wrap: wrap; }
   .public-header nav, .public-actions { gap: .2rem; }
   .public-header .button { padding-inline: .58rem; }
   .shell {

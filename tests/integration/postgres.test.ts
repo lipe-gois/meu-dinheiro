@@ -48,6 +48,20 @@ beforeAll(async () => {
 
 afterAll(async () => { await db?.close(); });
 
+test('RLS está ativo em todas as tabelas públicas do aplicativo', async () => {
+  const result = await db.query<{ relname: string; relrowsecurity: boolean }>(`
+    select c.relname, c.relrowsecurity
+    from pg_class c join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relkind = 'r'
+    order by c.relname`);
+  expect(result.rows).toEqual([
+    { relname: 'budgets', relrowsecurity: true },
+    { relname: 'categories', relrowsecurity: true },
+    { relname: 'profiles', relrowsecurity: true },
+    { relname: 'transactions', relrowsecurity: true },
+  ]);
+});
+
 test('somente o titular lê e modifica movimentações, perfil e metas', async () => {
   await session(other);
   expect((await db.query('select id from public.transactions')).rows).toEqual([]);

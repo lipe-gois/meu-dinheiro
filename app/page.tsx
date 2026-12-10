@@ -50,11 +50,20 @@ export default function Home() {
       <section className="features wrap" aria-label="Recursos">
         {features.map(({ icon: Icon, title, copy }) => <article key={title}><span className="feature-icon"><Icon size={22} aria-hidden /></span><h2>{title}</h2><p>{copy}</p></article>)}
       </section>
+      <section className="trust-block wrap" aria-labelledby="trust-heading">
+        <h2 id="trust-heading">Sua conta e seus dados</h2>
+        <ul>
+          <li>Não pedimos a senha do seu banco.</li>
+          <li>Cada conta acessa somente os próprios lançamentos.</li>
+          <li>A conexão com o app é criptografada.</li>
+          <li>Você pode exportar suas movimentações.</li>
+        </ul>
+      </section>
       <section className="landing-cta wrap" aria-label="Comece a usar o Meu Dinheiro">
         <div><h2>Comece a organizar suas finanças</h2><p>Crie sua conta e acompanhe seu dinheiro em um só lugar.</p></div>
         <Link className="button button-primary" href="/cadastro">Criar conta <ArrowRight size={18} aria-hidden /></Link>
       </section>
     </main>
-    <footer className="public-footer wrap"><Brand /><nav aria-label="Informações"><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></nav></footer>
+    <footer className="public-footer wrap"><Brand /><nav aria-label="Informações"><a href="mailto:dinheiromeu946@gmail.com">dinheiromeu946@gmail.com</a><Link href="/privacidade">Privacidade</Link><Link href="/termos">Termos de uso</Link></nav></footer>
   </div>;
 }
