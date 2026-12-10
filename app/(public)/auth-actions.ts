@@ -39,30 +39,14 @@ export async function register(_: ActionState, form: FormData): Promise<ActionSt
   const db = await createServerSupabase();
   if (!db) return unavailable;
   const normalizedEmail = validEmail.data.toLowerCase();
-  const { data, error } = await db.auth.signUp({
-    email: normalizedEmail,
-    password: validPassword.data,
-  });
+  const { data, error } = await db.auth.signUp({ email: normalizedEmail, password: validPassword.data });
   if (error?.code === 'user_already_exists' || error?.code === 'email_exists') {
     return { error: 'Este e-mail já tem uma conta. Entre ou use a opção de recuperar senha.' };
   }
   if (error) return emailError(error, 'Não foi possível criar a conta. Confira os dados e tente novamente.');
   if (!data.user) return { error: 'Não foi possível criar a conta. Tente novamente.' };
-  if (!data.session) redirect('/confirmar-email');
+  if (!data.session) return { error: 'A confirmação de e-mail ainda está ativada nas configurações do Supabase. Desative “Confirm email” para permitir o cadastro direto.' };
   redirect('/onboarding');
-}
-
-export async function resendConfirmation(_: ActionState, form: FormData): Promise<ActionState> {
-  const validEmail = emailSchema.safeParse(fields(form, 'email').email.trim());
-  if (!validEmail.success) return { error: validEmail.error.issues[0].message };
-  const db = await createServerSupabase();
-  if (!db) return unavailable;
-  const { error } = await db.auth.resend({
-    type: 'signup',
-    email: validEmail.data.toLowerCase(),
-  });
-  if (error) return emailError(error, 'Não foi possível reenviar agora. Confira o e-mail e tente novamente mais tarde.');
-  return { message: 'Se houver um cadastro aguardando confirmação para esse e-mail, enviaremos outro link.' };
 }
 
 export async function recover(_: ActionState, form: FormData): Promise<ActionState> {

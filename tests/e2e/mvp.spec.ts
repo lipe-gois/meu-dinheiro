@@ -37,29 +37,11 @@ async function recoveryLink(email: string) {
   return url.href;
 }
 
-async function confirmationLink(email: string) {
-  let id: string | undefined;
-  await expect.poll(async () => {
-    id = (await messagesFor(email)).find((message) => message.Subject === 'Confirme seu e-mail do Meu Dinheiro')?.ID;
-    return id ?? '';
-  }, { timeout: 15_000, message: 'Esperando e-mail de confirmação do Supabase local no Mailpit' }).not.toBe('');
-  const response = await fetch(mailpit + '/api/v1/message/' + id);
-  const { HTML } = await response.json() as { HTML: string };
-  const match = HTML.match(/href="([^\"]+\/auth\/confirm\?[^\"]+)"/);
-  expect(match).not.toBeNull();
-  const url = new URL(match![1].replaceAll('&amp;', '&'));
-  expect(url.origin).toBe('http://localhost:3000');
-  expect(url.searchParams.get('type')).toBe('email');
-  return url.href;
-}
-
 async function createAccount(page: Page, email: string, name: string, opening = false) {
   await page.goto('/cadastro');
   await page.getByLabel('E-mail').fill(email);
   await page.getByLabel('Senha', { exact: false }).fill(password);
   await page.getByRole('button', { name: 'Criar conta' }).click();
-  await expect(page.getByRole('heading', { name: 'Confira seu e-mail' })).toBeVisible();
-  await page.goto(await confirmationLink(email));
   await expect(page.getByRole('heading', { name: 'Prepare sua conta' })).toBeVisible();
   await page.getByLabel('Nome de exibição').fill(name);
   if (opening) {
@@ -86,15 +68,11 @@ test.beforeAll(() => {
   }
 });
 
-test('cadastro exige confirmação por e-mail antes de iniciar o onboarding', async ({ page }) => {
+test('cadastro abre o painel sem enviar e-mail de confirmação', async ({ page }) => {
   const email = 'felipe-cadastro-' + randomUUID() + '@example.com';
-  await page.goto('/cadastro');
-  await page.getByLabel('E-mail').fill(email);
-  await page.getByLabel('Senha', { exact: false }).fill(password);
-  await page.getByRole('button', { name: 'Criar conta' }).click();
-  await expect(page.getByRole('heading', { name: 'Confira seu e-mail' })).toBeVisible();
-  await page.goto(await confirmationLink(email));
-  await expect(page.getByRole('heading', { name: 'Prepare sua conta' })).toBeVisible();
+  await createAccount(page, email, 'Cadastro direto');
+  expect(await messagesFor(email)).toHaveLength(0);
+  expect((await page.request.get('/reenviar-confirmacao')).status()).toBe(404);
 });
 
 test('cadastro, lançamentos, metas, relatórios, exportação e isolamento no celular', async ({ page, browser }) => {

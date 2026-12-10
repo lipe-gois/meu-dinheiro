@@ -24,7 +24,7 @@ Copie `.env.example` para `.env.local` e preencha usando os valores da stack loc
 npm run dev
 ```
 
-Abra [Meu Dinheiro local](http://localhost:3000). O cadastro exige confirmação de e-mail pelo Auth do Supabase; localmente, as mensagens ficam no [Mailpit](http://localhost:54324). Em produção, configure o Resend como SMTP personalizado do Supabase seguindo [docs/EMAIL_RESEND.md](docs/EMAIL_RESEND.md). A migration cria as categorias padrão e deixa os extratos vazios.
+Abra [Meu Dinheiro local](http://localhost:3000). O cadastro cria a conta sem confirmação por e-mail. O envio de link para recuperação de senha continua usando o Auth do Supabase e os e-mails ficam no [Mailpit local](http://localhost:54324). A migration cria as categorias padrão e deixa os extratos vazios.
 
 ## Regras implementadas
 
@@ -59,4 +59,4 @@ Para um banco existente em que o perfil usa `terms_version`, `opening_cents` e `
 3. Importe o código como projeto Next.js na Vercel e configure as variáveis do exemplo, incluindo `SUPABASE_SECRET_KEY` apenas se a exclusão de conta estiver habilitada, nos ambientes de homologação. Teste cadastro, recuperação, exportação e exclusão com contas fictícias.
 4. Antes de disponibilizar publicamente, revise os termos e a política do piloto em português, incluindo responsável pelo tratamento, canal de contato, retenção e regras aplicáveis a adolescentes. Verifique a política de backups do plano, teste a restauração e valide o isolamento com duas contas.
 
-Os modelos de confirmação e recuperação usam tokens de uso único e a origem configurada no Supabase. Fontes técnicas: [Auth SSR](https://supabase.com/docs/guides/auth/server-side), [modelos de e-mail](https://supabase.com/docs/guides/auth/auth-email-templates), [SMTP personalizado](https://supabase.com/docs/guides/auth/auth-smtp), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) e [testes do Supabase](https://supabase.com/docs/guides/local-development/testing/overview).
+O modelo de recuperação usa um token de uso único e a origem configurada no Supabase. Fontes técnicas: [Auth SSR](https://supabase.com/docs/guides/auth/server-side), [modelos de e-mail](https://supabase.com/docs/guides/auth/auth-email-templates), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) e [testes do Supabase](https://supabase.com/docs/guides/local-development/testing/overview).
