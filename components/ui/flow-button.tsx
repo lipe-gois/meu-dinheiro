@@ -27,12 +27,12 @@ function showTouch(event: PointerEvent<HTMLElement>) {
   touchTimers.set(element, window.setTimeout(() => clearTouch(element), 240));
 }
 
-function FlowContent({ text, icon }: { text: string; icon?: ReactNode }) {
+function FlowContent({ text, icon, showArrows = true }: { text: string; icon?: ReactNode; showArrows?: boolean }) {
   return <>
-    <ArrowRight aria-hidden="true" className={cn(styles.arrow, styles.start)} />
+    {showArrows && <ArrowRight aria-hidden="true" className={cn(styles.arrow, styles.start)} />}
     <span className={styles.label}>{icon}{text}</span>
     <span aria-hidden="true" className={styles.fill} />
-    <ArrowRight aria-hidden="true" className={cn(styles.arrow, styles.end)} />
+    {showArrows && <ArrowRight aria-hidden="true" className={cn(styles.arrow, styles.end)} />}
   </>;
 }
 
@@ -56,13 +56,13 @@ export function FlowButton({
   </button>;
 }
 
-export function FlowLink({ href, text, icon }: { href: LinkProps['href']; text: string; icon?: ReactNode }) {
+export function FlowLink({ href, text, icon, showArrows = true }: { href: LinkProps['href']; text: string; icon?: ReactNode; showArrows?: boolean }) {
   return <Link
     href={href}
     className={cn(styles.control, styles.primary)}
     onPointerDown={showTouch}
     onPointerCancel={(event) => clearTouch(event.currentTarget)}
   >
-    <FlowContent text={text} icon={icon} />
+    <FlowContent text={text} icon={icon} showArrows={showArrows} />
   </Link>;
 }

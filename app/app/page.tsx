@@ -7,7 +7,6 @@ import { param, type Search } from '@/lib/finance/model';
 import { brl } from '@/lib/finance/money';
 import { summarize } from '@/lib/finance/summary';
 import { Distribution, EmptyEntries, Entries, MonthForm, PageHeading, PeriodHeading } from '@/components/finance-ui';
-import { ShaderBackground } from '@/components/ui/simplex-noise-first-contact';
 import { FlowLink } from '@/components/ui/flow-button';
 
 export const metadata = { title: 'Visão geral' };
@@ -27,11 +26,10 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const { income, expense, net, byCategory } = summarize(totals);
 
   return <div className="page-stack">
-    <section className="dashboard-hero" aria-label="Visão geral">
-      <ShaderBackground className="dashboard-shader" />
-      <div className="dashboard-hero-content">
+    <section className="dashboard-overview" aria-label="Visão geral">
+      <div className="dashboard-overview-content">
         <PageHeading title={'Olá, ' + profile.display_name + '!'} copy="Acompanhe o que entrou e saiu do seu bolso.">
-          <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={18} aria-hidden />} />
+          <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={18} aria-hidden />} showArrows={false} />
         </PageHeading>
         {param(search, 'salvo') === '1' && <p className="notice" role="status">Movimentação registrada.</p>}
         <div className="row spread flex-wrap"><MonthForm month={month} /><Link className="text-link small" href={'/app/relatorios?month=' + month}>Ver relatórios</Link></div>

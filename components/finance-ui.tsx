@@ -21,7 +21,7 @@ export function EmptyEntries({ filtered = false }: { filtered?: boolean }) {
   return <div className="empty"><ClipboardList size={25} aria-hidden />
     <h3>{filtered ? 'Nenhum lançamento com esses filtros' : 'Nenhum lançamento neste mês'}</h3>
     <p>{filtered ? 'Experimente limpar os filtros ou mudar o mês.' : 'Registre uma receita ou despesa para começar a acompanhar seu dinheiro.'}</p>
-    {!filtered && <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={17} aria-hidden />} />}
+    {!filtered && <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={17} aria-hidden />} showArrows={false} />}
   </div>;
 }
 

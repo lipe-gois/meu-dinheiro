@@ -32,7 +32,7 @@ export default async function Statement({ searchParams }: { searchParams: Promis
 
   return <div className="page-stack">
     <PageHeading title="Extrato" copy="Encontre e edite suas movimentações.">
-      <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={18} aria-hidden />} />
+      <FlowLink href="/app/novo" text="Adicionar lançamento" icon={<Plus size={18} aria-hidden />} showArrows={false} />
     </PageHeading>
     {param(search, 'salvo') === '1' && <p className="notice" role="status">Movimentação atualizada.</p>}
     {param(search, 'excluido') === '1' && <p className="notice" role="status">Movimentação excluída.</p>}
