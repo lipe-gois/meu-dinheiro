@@ -22,7 +22,7 @@ export function AuthForm({ mode, notice }: { mode: keyof typeof modes; notice?: 
             <input type="password" name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
               minLength={mode === 'login' ? undefined : 8} aria-describedby={mode === 'login' ? undefined : 'password-help'} maxLength={72} required />
           </label>
-          {(mode === 'register' || mode === 'reset') && <small id="password-help">Use pelo menos 8 caracteres, alternando letras e números, e inclua um caractere especial. Ex.: a1!b2@c3d.</small>}
+          {(mode === 'register' || mode === 'reset') && <small id="password-help">Use pelo menos 8 caracteres, com letras, números e um caractere especial. Ex.: Lf0701!?.</small>}
         </div>}
         {mode === 'reset' && <label className="field">Confirme a nova senha<input type="password" name="confirm" autoComplete="new-password" minLength={8} maxLength={72} required /></label>}
       </ActionForm>

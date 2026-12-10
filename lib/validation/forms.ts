@@ -8,10 +8,8 @@ export const uuid = z.uuid();
 export const emailSchema = z.email('Informe um e-mail válido.').max(254);
 export const passwordSchema = z.string().min(8, 'A senha precisa ter pelo menos 8 caracteres.').max(72);
 export const registrationPasswordSchema = passwordSchema.refine((value) => {
-  const alternatingLettersAndNumbers = value.replace(/[^A-Za-z0-9]/g, '');
-  const alternates = /^(?:[A-Za-z](?:[0-9][A-Za-z])*(?:[0-9])?|[0-9](?:[A-Za-z][0-9])*(?:[A-Za-z])?)$/;
-  return /[^A-Za-z0-9\s]/.test(value) && !/\s/.test(value) && alternates.test(alternatingLettersAndNumbers);
-}, 'Use pelo menos 8 caracteres, alternando letras e números, e inclua um caractere especial (ex.: a1!b2@c3d).');
+  return /[A-Za-z]/.test(value) && /[0-9]/.test(value) && /[^A-Za-z0-9\s]/.test(value) && !/\s/.test(value);
+}, 'Use pelo menos 8 caracteres, com letras, números e um caractere especial (ex.: Lf0701!?).');
 
 const date = z.string().refine(isDate, 'Informe uma data válida.');
 const positiveMoney = z.string().transform((value) => parseMoney(value))
