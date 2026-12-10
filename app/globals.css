@@ -251,6 +251,8 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
 .landing-cta .button { flex: none; }
 .auth-main { display: grid; place-items: start center; padding: clamp(1.25rem, 5vw, 3.4rem) 1rem; }
 .auth-card { width: min(100%, 480px); }
+.confirm-email-icon { display: grid; width: 3.5rem; height: 3.5rem; place-items: center; color: var(--accent); background: var(--accent-soft); border-radius: 1rem; }
+.confirm-email-subtitle { font-size: 1rem; }
 .legal { max-width: 760px; margin: 1rem auto 3rem; }
 .shell { width: min(1430px, 100%); margin-inline: auto; min-height: 100dvh; display: grid; grid-template-columns: 220px minmax(0, 1fr); }
 .sidebar {

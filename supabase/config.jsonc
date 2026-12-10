@@ -22,7 +22,8 @@
     "site_url": "http://localhost:3000",
     "additional_redirect_urls": [
       "http://localhost:3000/auth/callback",
-      "http://localhost:3000/auth/callback?fluxo=recuperacao"
+      "http://localhost:3000/auth/callback?fluxo=recuperacao",
+      "http://localhost:3000/auth/confirm"
     ],
     "enable_signup": true,
     "enable_anonymous_sign_ins": false,
@@ -31,10 +32,11 @@
     "rate_limit": { "email_sent": 100 },
     "email": {
       "enabled": true,
-      "enable_confirmations": false,
+      "enable_confirmations": true,
       "secure_password_change": true,
       "max_frequency": "1s",
       "template": {
+        "confirmation": { "subject": "Confirme seu e-mail do Meu Dinheiro", "content_path": "./supabase/templates/confirmation.html" },
         "recovery": { "subject": "Redefina sua senha", "content_path": "./supabase/templates/recovery.html" }
       }
     }
