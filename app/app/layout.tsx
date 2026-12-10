@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Navigation } from '@/components/navigation';
+import { AppDock } from '@/components/app-dock';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { requireProfile } from '@/lib/auth/session';
 import dashboardLogo from './meu-dinheiro-logo.png';
@@ -26,11 +26,11 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
   return <div className="shell">
     <aside className="sidebar">
       <DashboardBrand />
-      <Navigation />
+      <AppDock className="dock-sidebar" />
       <ThemeToggle showLabel />
     </aside>
     <header className="mobile-header"><DashboardBrand /><ThemeToggle /></header>
     <main id="conteudo" className="workspace" tabIndex={-1}>{children}</main>
-    <Navigation mobile />
+    <AppDock className="dock-mobile" />
   </div>;
 }

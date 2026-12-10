@@ -236,6 +236,8 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
 }
 .sidebar nav { display: grid; gap: .32rem; }
 .sidebar .theme-toggle { align-self: flex-start; margin-top: auto; }
+.sidebar .dock-sidebar { display: block; flex: 1; min-height: 0; }
+.dock-mobile { display: none; }
 .dashboard-brand {
   align-self: flex-start;
   display: block;
@@ -287,6 +289,50 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
   color: var(--accent);
   font-weight: 750;
 }
+.dock-sidebar .dock-bar {
+  display: grid;
+  gap: .32rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.dock-sidebar .dock-item { width: 100%; text-align: left; }
+.dock-icon { width: 19px; height: 19px; flex: none; }
+.dock-tooltip {
+  position: absolute;
+  z-index: 5;
+  top: -2.15rem;
+  left: 50%;
+  padding: .28rem .48rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: .75rem;
+  line-height: 1.2;
+  opacity: 0;
+  transform: translateX(-50%);
+  transition: opacity 150ms ease;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.dock-item:hover .dock-tooltip,
+.dock-item:focus-visible .dock-tooltip { opacity: 1; }
+.dock-sidebar .dock-tooltip {
+  position: static;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  opacity: 1;
+  transform: none;
+}
 
 @media (hover: hover) {
   .nav-link:hover {
@@ -306,7 +352,7 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
   .nav-link { transition: none; }
 }
 .workspace { padding: 1.6rem clamp(1rem, 4vw, 3.2rem) 3rem; min-width: 0; }
-.mobile-header, .mobile-nav { display: none; }
+.mobile-header, .dock-mobile { display: none; }
 .page-stack { display: grid; gap: 1.15rem; }
 .page-heading { display: flex; gap: .9rem 1.4rem; align-items: end; justify-content: space-between; flex-wrap: wrap; }
 .page-heading p { margin-top: .36rem; }
@@ -412,16 +458,57 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
   .mobile-header { display: flex; padding: .78rem 1rem; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); background: var(--chrome); }
   .mobile-header { padding-top: calc(.78rem + env(safe-area-inset-top)); }
   .mobile-header .dashboard-brand { align-self: center; width: min(100%, 164px); }
-  .mobile-nav {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: .25rem;
-    padding: .35rem .45rem calc(.35rem + env(safe-area-inset-bottom));
+  .dock-mobile {
+    display: block;
+    min-width: 0;
+    padding: .3rem .3rem calc(.3rem + env(safe-area-inset-bottom));
     border-top: 1px solid var(--line);
     background-color: var(--chrome);
     background-image: radial-gradient(ellipse at 16% 100%, var(--nav-glow), transparent 68%);
   }
-  .mobile-nav .nav-link { flex-direction: column; gap: .15rem; justify-content: center; padding: .24rem .14rem; font-size: .71rem; line-height: 1.3; }
+  .dock-mobile .dock-bar {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: .1rem;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .dock-mobile .dock-item {
+    flex-direction: column;
+    justify-content: center;
+    gap: .16rem;
+    min-width: 0;
+    min-height: 48px;
+    padding: .2rem .04rem;
+    border-color: transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: .58rem;
+    line-height: 1.2;
+  }
+  .dock-mobile .dock-item[aria-current=page] {
+    border-color: var(--nav-border-current);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .dock-mobile .dock-icon { width: 19px; height: 19px; }
+  .dock-mobile .dock-tooltip {
+    position: static;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    line-height: inherit;
+    opacity: 1;
+    transform: none;
+  }
   .workspace {
     min-height: 0;
     overflow-y: auto;
@@ -472,5 +559,5 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
     -webkit-backdrop-filter: blur(12px) saturate(115%);
     backdrop-filter: blur(12px) saturate(115%);
   }
-  .mobile-nav { background-color: var(--nav-chrome); }
+  .dock-mobile { background-color: var(--nav-chrome); }
 }
