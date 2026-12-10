@@ -105,7 +105,7 @@ export async function register(_: ActionState, form: FormData): Promise<ActionSt
   }
   let sent = false;
   try { sent = await sendSignupCode(normalizedEmail, code); } catch { sent = false; }
-  if (sent) redirect(`/cadastro?confirmar=${encodeURIComponent(normalizedEmail)}`);
+  if (sent) redirect(`/cadastro/confirmar?email=${encodeURIComponent(normalizedEmail)}`);
   if (createdUser) {
     await admin.from('signup_email_challenges').delete().eq('email', normalizedEmail);
     await admin.auth.admin.deleteUser(userId);
