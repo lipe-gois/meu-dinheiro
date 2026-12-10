@@ -1,0 +1,128 @@
+.button {
+  --metal-start: #f7fcf6;
+  --metal-end: #dce9dc;
+  --metal-edge: #70a284;
+  --metal-ink: #174633;
+  --metal-ripple: #98c7a8;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  justify-self: start;
+  width: fit-content;
+  min-height: 46px;
+  min-width: 46px;
+  max-width: 100%;
+  padding: .63rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--metal-edge);
+  border-radius: 999px;
+  background: linear-gradient(115deg, var(--metal-edge), var(--metal-start) 48%, var(--metal-edge));
+  box-shadow: 0 2px 7px var(--nav-shadow);
+  color: var(--metal-ink);
+  font-size: .92rem;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition: box-shadow 180ms ease, transform 180ms ease;
+}
+
+:global([data-theme="dark"]) .button {
+  --metal-start: #30271b;
+  --metal-end: #211b13;
+  --metal-edge: #a08b65;
+  --metal-ink: #e3d3af;
+  --metal-ripple: #c7a96a;
+}
+
+.icon {
+  width: 46px;
+  padding-inline: 0;
+}
+
+.shader,
+.face,
+.ripple {
+  position: absolute;
+  pointer-events: none;
+}
+
+.shader {
+  inset: 0;
+  opacity: .68;
+  transition: opacity 180ms ease;
+}
+
+.shader :global(canvas) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.face {
+  inset: 2px;
+  border: 1px solid rgb(255 255 255 / 18%);
+  border-radius: inherit;
+  background: linear-gradient(165deg, var(--metal-start), var(--metal-end));
+}
+
+.face::after {
+  position: absolute;
+  inset: 0;
+  background: var(--metal-ripple);
+  clip-path: circle(0 at center);
+  opacity: 0;
+  transition: clip-path 420ms cubic-bezier(.19, 1, .22, 1), opacity 220ms ease;
+  content: '';
+}
+
+.ripple {
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--metal-ripple), transparent 68%);
+  opacity: 0;
+}
+
+.label {
+  position: relative;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .button:hover:not(:disabled) {
+    box-shadow: 0 4px 11px var(--nav-shadow);
+  }
+
+  .button:hover .shader {
+    opacity: 1;
+  }
+
+  .button:hover:not(:disabled) .face::after {
+    clip-path: circle(72% at center);
+    opacity: .16;
+  }
+}
+
+.button:active:not(:disabled) {
+  transform: scale(.98);
+}
+
+.button:active:not(:disabled) .face::after {
+  clip-path: circle(72% at center);
+  opacity: .25;
+  transition-duration: 140ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .shader,
+  .face::after {
+    transition: none;
+  }
+
+  .button:active:not(:disabled) {
+    transform: none;
+  }
+}

@@ -1,0 +1,16 @@
+node_modules/
+.next/
+.vercel/
+out/
+coverage/
+test-results/
+playwright-report/
+playwright/.auth/
+.playwright-local-*.config.ts
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+supabase/.temp/
+supabase/.branches/
+vercel.json.local
