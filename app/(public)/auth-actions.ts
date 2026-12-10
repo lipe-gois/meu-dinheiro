@@ -6,7 +6,7 @@ import { createHmac, randomInt, timingSafeEqual } from 'node:crypto';
 import type { AuthError } from '@supabase/supabase-js';
 import { createAdminSupabase, createServerSupabase } from '@/lib/supabase/server';
 import { appOrigin } from '@/lib/auth/origin';
-import { emailSchema, fields, passwordSchema, registrationPasswordSchema } from '@/lib/validation/forms';
+import { emailSchema, fields, registrationPasswordSchema } from '@/lib/validation/forms';
 import type { ActionState } from '@/lib/action-state';
 
 const unavailable = { error: 'A conexão com o serviço de contas ainda precisa ser configurada.' };
@@ -156,7 +156,7 @@ export async function recover(_: ActionState, form: FormData): Promise<ActionSta
 
 export async function resetPassword(_: ActionState, form: FormData): Promise<ActionState> {
   const { password, confirm } = fields(form, 'password', 'confirm');
-  const parsed = passwordSchema.safeParse(password);
+  const parsed = registrationPasswordSchema.safeParse(password);
   if (!parsed.success) return { error: parsed.error.issues[0].message };
   if (confirm !== password) return { error: 'As senhas precisam ser iguais.' };
   const db = await createServerSupabase();

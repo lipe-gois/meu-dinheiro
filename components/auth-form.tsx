@@ -20,10 +20,9 @@ export function AuthForm({ mode, notice }: { mode: keyof typeof modes; notice?: 
         {mode !== 'recovery' && <div className="field">
           <label className="field">{mode === 'reset' ? 'Nova senha' : 'Senha'}
             <input type="password" name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              minLength={mode === 'login' ? undefined : 8} pattern={mode === 'register' ? '(?:[A-Za-z](?:[0-9][A-Za-z])*(?:[0-9])?|[0-9](?:[A-Za-z][0-9])*(?:[A-Za-z])?)' : undefined} aria-describedby={mode === 'login' ? undefined : 'password-help'} maxLength={72} required />
+              minLength={mode === 'login' ? undefined : 8} aria-describedby={mode === 'login' ? undefined : 'password-help'} maxLength={72} required />
           </label>
-          {mode === 'register' && <small id="password-help">Use pelo menos 8 caracteres, alternando letras e números. Ex.: a1b2c3d4.</small>}
-          {mode === 'reset' && <small id="password-help">Use pelo menos 8 caracteres.</small>}
+          {(mode === 'register' || mode === 'reset') && <small id="password-help">Use pelo menos 8 caracteres, alternando letras e números, e inclua um caractere especial. Ex.: a1!b2@c3d.</small>}
         </div>}
         {mode === 'reset' && <label className="field">Confirme a nova senha<input type="password" name="confirm" autoComplete="new-password" minLength={8} maxLength={72} required /></label>}
       </ActionForm>
