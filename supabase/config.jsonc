@@ -31,10 +31,12 @@
     "rate_limit": { "email_sent": 100 },
     "email": {
       "enabled": true,
-      "enable_confirmations": false,
+      "otp_length": 6,
+      "enable_confirmations": true,
       "secure_password_change": true,
       "max_frequency": "1s",
       "template": {
+        "confirmation": { "subject": "Confirme sua conta no Meu Dinheiro", "content_path": "./supabase/templates/confirmation.html" },
         "recovery": { "subject": "Redefina sua senha", "content_path": "./supabase/templates/recovery.html" }
       }
     }

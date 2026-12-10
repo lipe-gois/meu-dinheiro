@@ -7,6 +7,10 @@ export const termsVersion = '2026-12-09';
 export const uuid = z.uuid();
 export const emailSchema = z.email('Informe um e-mail válido.').max(254);
 export const passwordSchema = z.string().min(8, 'A senha precisa ter pelo menos 8 caracteres.').max(72);
+export const registrationPasswordSchema = passwordSchema.regex(
+  /^(?:[A-Za-z](?:[0-9][A-Za-z])*(?:[0-9])?|[0-9](?:[A-Za-z][0-9])*(?:[A-Za-z])?)$/,
+  'Use pelo menos 8 caracteres, alternando letras e números (ex.: a1b2c3d4).',
+);
 
 const date = z.string().refine(isDate, 'Informe uma data válida.');
 const positiveMoney = z.string().transform((value) => parseMoney(value))

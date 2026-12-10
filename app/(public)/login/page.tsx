@@ -5,6 +5,7 @@ const messages = {
   acesso: 'Entre na sua conta para acessar o app.',
   link: 'Este link está inválido ou expirou. Solicite um novo se precisar.',
   'senha-atualizada': 'Senha atualizada. Entre com a nova senha.',
+  'conta-confirmada': 'E-mail confirmado. Entre com sua conta para continuar.',
   'conta-excluida': 'Sua conta e os dados ativos foram excluídos.',
 } as const;
 

@@ -17,7 +17,9 @@ Copie `.env.example` para `.env.local` e preencha usando os valores da stack loc
 | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | URL da API local, indicada por `API_URL` |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | `PUBLISHABLE_KEY` ou `ANON_KEY` da stack local |
-| `SUPABASE_SECRET_KEY` | `SECRET_KEY` ou `SERVICE_ROLE_KEY`, usada somente no servidor para excluir contas |
+| `SUPABASE_SECRET_KEY` | Chave privilegiada `SECRET_KEY` ou `SERVICE_ROLE_KEY`, usada somente no servidor para cadastro, confirmação e exclusão de contas |
+| `RESEND_API_KEY` | Chave do Resend, somente no servidor, para enviar códigos de confirmação |
+| `RESEND_FROM_EMAIL` | Endereço remetente verificado no Resend |
 | `APP_URL` | Origem do app, `http://localhost:3000` no desenvolvimento |
 
 ```sh
@@ -55,8 +57,8 @@ npm run test:e2e
 Para um banco existente em que o perfil usa `terms_version`, `opening_cents` e `opening_date`, use a migration `20261209192602_lipe_schema_compatibility.sql` e configure `SUPABASE_PROFILE_SCHEMA=legacy` no ambiente hospedado. A migration inicial serve para bancos vazios.
 
 1. Crie um projeto Supabase de homologação e revise as migrations em `supabase/migrations/`. Confira as migrations pendentes com `npx supabase db push --remote=<ref-da-homologacao> --dry-run` antes de aplicar. RLS e privilégios explícitos estão versionados na migration.
-2. Configure no Supabase Auth a URL do app e o redirecionamento `/auth/callback?fluxo=recuperacao`. Para permitir o cadastro direto, desative **Confirm email** em **Authentication → Sign In / Providers**. Isso permite criar conta sem comprovar a titularidade do e-mail. Use `supabase/templates/recovery.html` em **Authentication → Email Templates** e configure SMTP de homologação para testar a recuperação.
-3. Importe o código como projeto Next.js na Vercel, configure as quatro variáveis do exemplo no ambiente de homologação e teste cadastro, recuperação, exportação e exclusão com contas fictícias.
+2. Aplique as migrations pendentes no projeto de homologação. Configure no Supabase Auth a URL do app e o redirecionamento `/auth/callback?fluxo=recuperacao`. Mantenha **Confirm email** ativado para impedir acesso a contas não confirmadas. O cadastro do app usa um código de 4 dígitos enviado pelo Resend; o Auth padrão do Supabase pode continuar usando seu próprio OTP de 6 dígitos em outros fluxos. Configure SMTP para recuperação e outras mensagens do Auth.
+3. Importe o código como projeto Next.js na Vercel e configure as variáveis do exemplo, incluindo `SUPABASE_SECRET_KEY`, `RESEND_API_KEY` e `RESEND_FROM_EMAIL`, nos ambientes de homologação. Teste cadastro, recuperação, exportação e exclusão com contas fictícias.
 4. Antes de disponibilizar publicamente, revise os termos e a política do piloto em português, incluindo responsável pelo tratamento, canal de contato, retenção e regras aplicáveis a adolescentes. Verifique a política de backups do plano, teste a restauração e valide o isolamento com duas contas.
 
 O modelo de recuperação usa um token de uso único e a origem configurada no Supabase. Fontes técnicas: [Auth SSR](https://supabase.com/docs/guides/auth/server-side), [modelos de e-mail](https://supabase.com/docs/guides/auth/auth-email-templates), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security) e [testes do Supabase](https://supabase.com/docs/guides/local-development/testing/overview).
