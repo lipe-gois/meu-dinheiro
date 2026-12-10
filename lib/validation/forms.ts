@@ -9,7 +9,7 @@ export const emailSchema = z.email('Informe um e-mail válido.').max(254);
 export const passwordSchema = z.string().min(8, 'A senha precisa ter pelo menos 8 caracteres.').max(72);
 export const registrationPasswordSchema = passwordSchema.refine((value) => {
   return /[A-Za-z]/.test(value) && /[0-9]/.test(value) && /[^A-Za-z0-9\s]/.test(value) && !/\s/.test(value);
-}, 'Use pelo menos 8 caracteres, com letras, números e um caractere especial (ex.: Lf0701!?).');
+}, 'Use pelo menos 8 caracteres, incluindo letras, números e um caractere especial, sem espaços.');
 
 const date = z.string().refine(isDate, 'Informe uma data válida.');
 const positiveMoney = z.string().transform((value) => parseMoney(value))

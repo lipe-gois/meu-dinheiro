@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ActionForm } from '@/components/action-form';
+import { PasswordField } from '@/components/password-field';
 import { login, recover, register, resetPassword } from '@/app/(public)/auth-actions';
 
 const modes = {
@@ -17,13 +18,7 @@ export function AuthForm({ mode, notice }: { mode: keyof typeof modes; notice?: 
       {notice && <p className="notice" role="status">{notice}</p>}
       <ActionForm action={action} label={label}>
         {mode !== 'reset' && <label className="field">E-mail<input type="email" name="email" autoComplete="email" maxLength={254} required /></label>}
-        {mode !== 'recovery' && <div className="field">
-          <label className="field">{mode === 'reset' ? 'Nova senha' : 'Senha'}
-            <input type="password" name="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-              minLength={mode === 'login' ? undefined : 8} aria-describedby={mode === 'login' ? undefined : 'password-help'} maxLength={72} required />
-          </label>
-          {(mode === 'register' || mode === 'reset') && <small id="password-help">Use pelo menos 8 caracteres, com letras, números e um caractere especial. Ex.: Lf0701!?.</small>}
-        </div>}
+        {mode !== 'recovery' && <PasswordField mode={mode === 'register' || mode === 'reset' ? mode : 'login'} />}
         {mode === 'reset' && <label className="field">Confirme a nova senha<input type="password" name="confirm" autoComplete="new-password" minLength={8} maxLength={72} required /></label>}
       </ActionForm>
       {mode === 'login' && <div className="stack small"><Link className="text-link" href="/recuperar-senha">Esqueci minha senha</Link><p>Primeira vez aqui? <Link className="text-link" href="/cadastro">Criar conta</Link></p></div>}

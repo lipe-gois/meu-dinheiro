@@ -15,7 +15,7 @@ const links = [
   { label: 'Início', href: '/app', icon: House },
   { label: 'Extrato', href: '/app/movimentacoes', icon: List },
   { label: 'Adicionar', href: '/app/novo', icon: Plus },
-  { label: 'Metas', href: '/app/metas', icon: Target },
+  { label: 'Limites', href: '/app/metas', icon: Target },
   { label: 'Relatórios', href: '/app/relatorios', icon: ChartNoAxesCombined },
   { label: 'Perfil', href: '/app/configuracoes', icon: CircleUserRound },
 ];

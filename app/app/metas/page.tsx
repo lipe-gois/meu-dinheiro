@@ -9,7 +9,7 @@ import { param, type Search } from '@/lib/finance/model';
 import { brl, moneyInput, percent } from '@/lib/finance/money';
 import { budgetState, summarize } from '@/lib/finance/summary';
 
-export const metadata = { title: 'Metas' };
+export const metadata = { title: 'Limites por categoria' };
 
 export default async function Goals({ searchParams }: { searchParams: Promise<Search> }) {
   const { db, profile } = await requireProfile();
@@ -21,11 +21,11 @@ export default async function Goals({ searchParams }: { searchParams: Promise<Se
   const unused = expenseCategories.filter(({ id }) => !budgets.some(({ category_id }) => category_id === id));
 
   return <div className="page-stack">
-    <PageHeading title="Metas" copy="Defina limites para os gastos do mês e veja quanto já usou." />
+    <PageHeading title="Limites por categoria" copy="Defina quanto quer gastar em cada categoria e acompanhe o valor usado neste mês." />
     <MonthForm month={month} />
     {unused.length > 0 && <section className="card stack narrow" key={month}>
-      <h2>Nova meta</h2>
-      <ActionForm action={saveBudget} label="Salvar meta" flow>
+      <h2>Adicionar limite</h2>
+      <ActionForm action={saveBudget} label="Salvar limite" flow>
         <input type="hidden" name="month" value={month} />
         <div className="form-grid">
           <label className="field">Categoria<select name="category" defaultValue="" required><option value="">Selecione</option>
@@ -34,7 +34,7 @@ export default async function Goals({ searchParams }: { searchParams: Promise<Se
         </div>
       </ActionForm>
     </section>}
-    {!budgets.length && <section className="card empty"><Target size={25} aria-hidden /><h2>Nenhuma meta neste mês</h2><p>Escolha uma categoria e informe quanto você quer gastar nela.</p></section>}
+    {!budgets.length && <section className="card empty"><Target size={25} aria-hidden /><h2>Nenhum limite neste mês</h2><p>Escolha uma categoria e informe o limite de gastos para ela.</p></section>}
     {budgets.map((budget) => {
       const name = expenseCategories.find(({ id }) => id === budget.category_id)?.name ?? 'Categoria';
       const spent = byCategory.get(budget.category_id) ?? 0n;
@@ -47,7 +47,7 @@ export default async function Goals({ searchParams }: { searchParams: Promise<Se
         <div role="progressbar" aria-label={name} aria-valuenow={Math.min(progress, 100)} aria-valuetext={progress + '% utilizado'} className="chart-track">
           <span className={warning ? 'chart-fill chart-fill-warning' : 'chart-fill'} style={{ width: Math.min(progress, 100) + '%' }} />
         </div>
-        <details><summary className="text-link" style={{ cursor: 'pointer', minHeight: 44 }}>Gerenciar meta de {name}</summary>
+        <details><summary className="text-link" style={{ cursor: 'pointer', minHeight: 44 }}>Gerenciar limite de {name}</summary>
           <div className="stack">
             <ActionForm action={saveBudget} label="Atualizar limite" className="button-outline">
               <input type="hidden" name="month" value={month} />

@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: '/',
     name: 'Meu Dinheiro',
     short_name: 'Meu Dinheiro',
-    description: 'Registre seus gastos, acompanhe suas receitas e defina metas.',
+    description: 'Registre suas despesas e receitas, acompanhe seus gastos e defina limites por categoria.',
     lang: 'pt-BR',
     start_url: '/app',
     scope: '/',

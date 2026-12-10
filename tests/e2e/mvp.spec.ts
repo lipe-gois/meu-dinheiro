@@ -143,14 +143,14 @@ test('cadastro, lançamentos, metas, relatórios, exportação e isolamento no c
   await expectStatus(page, 'Movimentação atualizada');
   await expect(page.getByText('−R$ 150,00').first()).toBeVisible();
 
-  await page.getByRole('link', { name: 'Metas', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Metas', exact: true })).toBeVisible();
+  await page.getByRole('link', { name: 'Limites', exact: true }).click();
+  await expect(page.getByRole('heading', { name: 'Limites por categoria', exact: true })).toBeVisible();
   await page.getByLabel('Mês de referência').fill(month);
   await page.getByRole('button', { name: 'Ver mês' }).click();
   await expect(page).toHaveURL(/\/app\/metas\?month=2026-11/);
   await page.getByLabel('Categoria').selectOption({ label: 'Comida' });
   await page.getByLabel('Limite em reais').fill('200,00');
-  const saveGoal = page.getByRole('button', { name: 'Salvar meta' });
+  const saveGoal = page.getByRole('button', { name: 'Salvar limite' });
   await expect(saveGoal.locator(':scope > svg')).toHaveCount(2);
   await saveGoal.tap();
   await expect(page.getByText('75% utilizado', { exact: true })).toBeVisible();

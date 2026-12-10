@@ -73,7 +73,7 @@
   background: var(--metal-ripple);
   clip-path: circle(0 at center);
   opacity: 0;
-  transition: clip-path 420ms cubic-bezier(.19, 1, .22, 1), opacity 220ms ease;
+  transition: clip-path 220ms cubic-bezier(.19, 1, .22, 1), opacity 220ms ease;
   content: '';
 }
 

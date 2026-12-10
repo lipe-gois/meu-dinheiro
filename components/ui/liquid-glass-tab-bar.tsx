@@ -60,12 +60,13 @@ const CSS = `
 .lgt .rim{position:absolute;top:338px;left:275px;width:490px;height:410px;border-radius:150px;z-index:4;pointer-events:none;
   box-shadow:inset 0 0 0 1.5px rgba(236,240,242,.6),inset 0 2px 1px -1px rgba(255,255,255,.95),inset 0 -2px 1px -1px rgba(255,255,255,.7)}
 .lgt .item{all:unset;cursor:pointer;-webkit-tap-highlight-color:transparent;position:absolute;top:504px;width:240px;margin-left:-120px;z-index:3;display:flex;flex-direction:column;align-items:center;
-  transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+  transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .lgt .ic{height:72px;display:block;color:#4f4f4f;transition:color .24s ease,filter .24s ease}
 .lgt .lbl{margin-top:33px;font-size:35px;line-height:34px;font-weight:500;letter-spacing:-.01em;color:#fff;white-space:nowrap;opacity:0;transition:opacity .24s ease}
 .lgt .item:focus-visible .ic{outline:3px solid rgba(70,120,255,.9);outline-offset:10px;border-radius:12px}
 .lgt .item.on{transform:translateY(-34px)}
 .lgt .item.on .ic{color:#fff;filter:drop-shadow(0 0 3px rgba(255,255,255,.9)) drop-shadow(0 0 10px rgba(255,255,255,.45))}
+@media (prefers-reduced-motion: reduce){.lgt .item,.lgt .ic,.lgt .lbl{transition:none}}
 .lgt .item.on .lbl{opacity:1}
 `;
 

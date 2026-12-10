@@ -85,18 +85,18 @@ export async function saveBudget(_: ActionState, form: FormData): Promise<Action
   const { error } = await db.from('budgets').upsert({
     user_id: user.id, category_id: category, month: month + '-01', limit_cents: amount,
   }, { onConflict: 'user_id,category_id,month' });
-  if (error) return { error: 'Não foi possível salvar a meta. Confira a categoria.' };
+  if (error) return { error: 'Não foi possível salvar o limite. Confira a categoria.' };
   refreshFinance();
-  return { message: 'Meta salva.' };
+  return { message: 'Limite salvo.' };
 }
 
 export async function deleteBudget(id: string): Promise<ActionState> {
   const { db, user } = await requireProfile();
-  if (!uuid.safeParse(id).success) return { error: 'Meta indisponível.' };
+  if (!uuid.safeParse(id).success) return { error: 'Limite indisponível.' };
   const { data, error } = await db.from('budgets').delete().eq('id', id).eq('user_id', user.id).select('id').maybeSingle();
-  if (error || !data) return { error: 'Não foi possível remover a meta.' };
+  if (error || !data) return { error: 'Não foi possível remover o limite.' };
   refreshFinance();
-  return { message: 'Meta removida.' };
+  return { message: 'Limite removido.' };
 }
 
 export async function deleteAccount(_: ActionState, form: FormData): Promise<ActionState> {
