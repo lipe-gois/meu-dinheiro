@@ -1,4 +1,4 @@
-import { AppDock } from '@/components/app-dock';
+import { AppDock, MobileAppNavigation } from '@/components/app-dock';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Brand } from '@/components/brand';
 import { requireProfile } from '@/lib/auth/session';
@@ -15,6 +15,6 @@ export default async function WorkspaceLayout({ children }: { children: React.Re
     </aside>
     <header className="mobile-header"><Brand href="/app" className="dashboard-brand" /><ThemeToggle /></header>
     <main id="conteudo" className="workspace" tabIndex={-1}>{children}</main>
-    <AppDock className="dock-mobile" />
+    <MobileAppNavigation />
   </div>;
 }

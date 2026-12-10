@@ -450,51 +450,45 @@ fieldset legend { margin-bottom: .45rem; font-weight: 700; }
     background-color: var(--chrome);
     background-image: radial-gradient(ellipse at 16% 100%, var(--nav-glow), transparent 68%);
   }
-  .dock-mobile .dock-bar {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: .1rem;
+  .mobile-tablist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .05rem;
     width: 100%;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  .dock-mobile .dock-item {
-    flex-direction: column;
-    justify-content: center;
-    gap: .16rem;
-    min-width: 0;
     min-height: 48px;
-    padding: .2rem .04rem;
-    border-color: transparent;
-    border-width: 0;
-    border-radius: 10px;
-    background: transparent;
-    box-shadow: none;
-    color: var(--muted);
-    font-size: .58rem;
-    line-height: 1.2;
   }
-  .dock-mobile .dock-item[aria-current=page] {
-    border: 1px solid var(--nav-border-current);
-    background: var(--accent-soft);
-    color: var(--accent);
-    box-shadow: inset 0 1px 0 var(--nav-reflection);
-  }
-  .dock-mobile .dock-icon { width: 19px; height: 19px; }
-  .dock-mobile .dock-tooltip {
-    position: static;
-    padding: 0;
+  .mobile-tab {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 44px;
+    min-height: 48px;
+    padding-inline: .45rem;
+    overflow: hidden;
     border: 0;
-    border-radius: 0;
+    border-radius: 24px;
     background: transparent;
-    color: inherit;
-    font-size: inherit;
-    line-height: inherit;
-    opacity: 1;
-    transform: none;
+    color: var(--muted);
+    transition: color 150ms ease-out;
+  }
+  .mobile-tab.is-active { color: var(--ink); }
+  .mobile-tab:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+  .mobile-tab-pill {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--accent-soft);
+    border-radius: inherit;
+  }
+  .mobile-tab-content { position: relative; display: flex; align-items: center; gap: .4rem; }
+  .mobile-tab-icon { display: grid; place-items: center; width: 24px; height: 24px; flex: none; }
+  .mobile-tab-label { padding-right: .12rem; font-size: .72rem; font-weight: 650; white-space: nowrap; }
+  [data-theme="dark"] .mobile-tab-pill { background: var(--accent-soft); }
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-tab { transition: none; }
   }
   .workspace {
     min-height: 0;
